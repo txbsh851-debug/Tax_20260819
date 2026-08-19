@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>課税区分分類ゲーム - 課税区分当てクイズ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>課税区分分類ゲーム</h1>
+            <p class="subtitle">購入した品目の課税区分を当てよう！</p>
+        </header>
+
+        <div id="menu" class="menu">
+            <h2>ゲームを開始</h2>
+            <button class="btn btn-primary" onclick="startGame()">クイズ開始</button>
+            <button class="btn btn-secondary" onclick="showRules()">ルール説明</button>
+        </div>
+
+        <div id="rules" class="rules hidden">
+            <h2>ゲームルール</h2>
+            <div class="rules-content">
+                <h3>課税区分について</h3>
+                <ul>
+                    <li><strong>10%</strong> - 通常の消費税率が適用される品目</li>
+                    <li><strong>軽8％</strong> - 軽減税率が適用される品目（食料品など）</li>
+                    <li><strong>不課税</strong> - 税金、慶弔費、人件費、補助金、保険金(もらう分)、年会費、減価償却費</li>
+                    <li><strong>非課税</strong> - 保険金、利息、地代(家賃は課税対象)</li>
+                </ul>
+            </div>
+            <button class="btn btn-secondary" onclick="closeRules()">戻る</button>
+        </div>
+
+        <div id="game" class="game hidden">
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+                <p>問題 <span id="questionNumber">1</span> / <span id="totalQuestions">10</span></p>
+            </div>
+
+            <div class="question-card">
+                <h2>この品目の課税区分は？</h2>
+                <p class="item-name" id="itemName"></p>
+                <p class="item-description" id="itemDescription"></p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" data-answer="10" onclick="answerQuestion(10)">10%</button>
+                <button class="option-btn" data-answer="8" onclick="answerQuestion(8)">軽8％</button>
+                <button class="option-btn" data-answer="0" onclick="answerQuestion(0)">不課税</button>
+                <button class="option-btn" data-answer="-1" onclick="answerQuestion(-1)">非課税</button>
+            </div>
+
+            <div id="feedback" class="feedback hidden">
+                <p id="feedbackText"></p>
+                <button class="btn btn-primary" onclick="nextQuestion()">次へ</button>
+            </div>
+
+            <div class="score">
+                <p>現在のスコア: <span id="score">0</span> / <span id="maxScore">0</span></p>
+            </div>
+        </div>
+
+        <div id="result" class="result hidden">
+            <h2>ゲーム終了！</h2>
+            <div class="result-content">
+                <p class="final-score">最終スコア: <span id="finalScore">0</span> / <span id="finalTotal">10</span></p>
+                <p class="result-message" id="resultMessage"></p>
+                <div class="result-stats">
+                    <p>正解率: <span id="correctRate">0</span>%</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="restartGame()">もう一度プレイ</button>
+            <button class="btn btn-secondary" onclick="backToMenu()">メニューに戻る</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
